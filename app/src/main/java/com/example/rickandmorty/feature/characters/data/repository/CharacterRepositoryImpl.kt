@@ -19,13 +19,4 @@ class CharacterRepositoryImpl (
             Result.failure(e)
         }
     }
-
-    override suspend fun getCharacterById(id: Int): Result<CharacterModel> {
-        return try {
-            val response = api.getCharacterById(id)
-            success(response.toDomain())
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-    }
 }
