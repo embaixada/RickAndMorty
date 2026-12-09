@@ -13,18 +13,22 @@ import kotlin.collections.toMutableSet
 
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "favorites")
 
-class FavoriteLocalDataSourceImpl(private val context: Context) : IFavoriteLocalDataSource {
+class FavoriteLocalDataSourceImpl(
+    private val dataStore: DataStore<Preferences>,
+) : IFavoriteLocalDataSource {
+
+    constructor(context: Context) : this(context.dataStore)
 
     private val FAVORITES_KEY = stringSetPreferencesKey("favorite_character_ids")
 
     override fun getFavoriteIds(): Flow<Set<Int>> {
-        return context.dataStore.data.map { preferences ->
+        return dataStore.data.map { preferences ->
             preferences[FAVORITES_KEY]?.mapNotNull { it.toIntOrNull() }?.toSet() ?: emptySet()
         }
     }
 
     override suspend fun toggleFavorite(characterId: Int) {
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             val currentFavorites = preferences[FAVORITES_KEY]?.toMutableSet() ?: mutableSetOf()
             val idString = characterId.toString()
             if (currentFavorites.contains(idString)) {
@@ -36,3 +40,4 @@ class FavoriteLocalDataSourceImpl(private val context: Context) : IFavoriteLocal
         }
     }
 }
+
