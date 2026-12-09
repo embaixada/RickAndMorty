@@ -47,6 +47,7 @@ Responsável pelas regras de negócio e pelo gerenciamento dos dados.
 
 **Data**
 - Retrofit para comunicação com a API remota.
+- Room DataBase para guardar os dados iniciais.
 - DataStore para persistência local dos favoritos.
 - Implementações dos contratos de repositório.
 - Integração com Coroutines e Flow.
@@ -67,7 +68,7 @@ Responsável pelas regras de negócio e pelo gerenciamento dos dados.
 | Networking | Retrofit 2 | Consumo de API REST |
 | Networking | OkHttp 3 | Comunicação HTTP |
 | Serialization | Kotlinx Serialization | Serialização e desserialização JSON |
-| Persistência | Preferences DataStore | Armazenamento local dos favoritos |
+| Persistência | Preferences DataStore | Armazenamento local dos favoritos | Banco Local
 | Concorrência | Coroutines | Execução assíncrona |
 | Reatividade | Flow | Emissão e observação de dados |
 | Testes | JUnit / Mocking | Testes unitários |
