@@ -2,8 +2,8 @@ package com.example.rickandmorty.feature.characters.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.rickandmorty.feature.characters.domain.repository.IFavoriteRepository
-import com.example.rickandmorty.feature.characters.domain.usecase.GetCharactersUseCase
+import com.example.core.feature.character.domain.repository.IFavoriteRepository
+import com.example.core.feature.character.domain.usecase.GetCharactersUseCase
 import com.example.rickandmorty.feature.characters.presentation.contract.CharacterListAction
 import com.example.rickandmorty.feature.characters.presentation.contract.CharacterListEffect
 import com.example.rickandmorty.feature.characters.presentation.contract.CharacterListUiState

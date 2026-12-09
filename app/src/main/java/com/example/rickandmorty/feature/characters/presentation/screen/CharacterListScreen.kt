@@ -40,7 +40,7 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.FloatingActionButton
 import coil.compose.AsyncImage
-import com.example.rickandmorty.feature.characters.domain.model.CharacterModel
+import com.example.core.feature.character.domain.model.CharacterModel
 import com.example.rickandmorty.feature.characters.presentation.CharacterListViewModel
 import com.example.rickandmorty.feature.characters.presentation.contract.CharacterListAction
 
