@@ -9,6 +9,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.rickandmorty.feature.characters.presentation.screen.CharacterDetailScreen
 import com.example.rickandmorty.feature.characters.presentation.screen.CharacterListScreen
+import com.example.rickandmorty.feature.characters.presentation.screen.FavoriteListScreen
 
 @Composable
 fun AppNavHost() {
@@ -19,6 +20,9 @@ fun AppNavHost() {
             CharacterListScreen(
                 onCharacterClick = { characterId ->
                     navController.navigate("character_detail/$characterId")
+                },
+                onFavoritesClick = {
+                    navController.navigate("favorites")
                 }
             )
         }
@@ -32,6 +36,14 @@ fun AppNavHost() {
             CharacterDetailScreen(
                 characterId = characterId,
                 onNavigateBack = { navController.navigateUp() }
+            )
+        }
+        composable("favorites") {
+            FavoriteListScreen(
+                onNavigateBack = { navController.navigateUp() },
+                onCharacterClick = { characterId ->
+                    navController.navigate("character_detail/$characterId")
+                }
             )
         }
     }

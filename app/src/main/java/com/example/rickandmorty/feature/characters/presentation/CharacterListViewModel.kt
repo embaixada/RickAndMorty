@@ -2,6 +2,7 @@ package com.example.rickandmorty.feature.characters.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.rickandmorty.feature.characters.domain.repository.IFavoriteRepository
 import com.example.rickandmorty.feature.characters.domain.usecase.GetCharactersUseCase
 import com.example.rickandmorty.feature.characters.presentation.contract.CharacterListAction
 import com.example.rickandmorty.feature.characters.presentation.contract.CharacterListEffect
@@ -20,7 +21,8 @@ import kotlinx.coroutines.launch
 import kotlin.collections.plus
 
 class CharacterListViewModel (
-    private val getCharactersUseCase: GetCharactersUseCase
+    private val getCharactersUseCase: GetCharactersUseCase,
+    private val favoriteRepository: IFavoriteRepository
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(CharacterListUiState())
     val uiState: StateFlow<CharacterListUiState> = _uiState.asStateFlow()
@@ -33,6 +35,7 @@ class CharacterListViewModel (
 
     init {
         loadCharacters()
+        observeFavorites()
     }
 
     fun onAction(action: CharacterListAction) {
@@ -49,14 +52,23 @@ class CharacterListViewModel (
                     loadCharacters(isSearch = true)
                 }
             }
+            is CharacterListAction.ToggleFavorite -> {
+                viewModelScope.launch {
+                    favoriteRepository.toggleFavorite(action.characterId)
+                }
+            }
             is CharacterListAction.ToggleShowFavoritesOnly -> {
                 _uiState.update { it.copy(showOnlyFavorites = action.showOnlyFavorites) }
             }
-
-            else -> {}
         }
     }
-
+    private fun observeFavorites() {
+        favoriteRepository.getFavoriteIds()
+            .onEach { ids ->
+                _uiState.update { it.copy(favoriteIds = ids) }
+            }
+            .launchIn(viewModelScope)
+    }
     private fun loadCharacters(isSearch: Boolean = false) {
         viewModelScope.launch {
             if (!isSearch) {

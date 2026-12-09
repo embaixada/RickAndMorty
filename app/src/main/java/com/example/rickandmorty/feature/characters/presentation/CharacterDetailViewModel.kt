@@ -2,6 +2,7 @@ package com.example.rickandmorty.feature.characters.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.rickandmorty.feature.characters.domain.repository.IFavoriteRepository
 import com.example.rickandmorty.feature.characters.domain.usecase.GetCharacterByIdUseCase
 import com.example.rickandmorty.feature.characters.presentation.contract.CharacterDetailAction
 import com.example.rickandmorty.feature.characters.presentation.contract.CharacterDetailUiState
@@ -12,7 +13,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class CharacterDetailViewModel(
-    private val getCharacterByIdUseCase: GetCharacterByIdUseCase
+    private val getCharacterByIdUseCase: GetCharacterByIdUseCase,
+    private val favoriteRepository: IFavoriteRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CharacterDetailUiState())

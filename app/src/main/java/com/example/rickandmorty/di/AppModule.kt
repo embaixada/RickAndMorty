@@ -3,7 +3,9 @@ package com.example.rickandmorty.di
 import com.example.rickandmorty.BuildConfig
 import com.example.rickandmorty.feature.characters.data.remote.RickAndMortyApi
 import com.example.rickandmorty.feature.characters.data.repository.CharacterRepositoryImpl
+import com.example.rickandmorty.feature.characters.data.repository.FavoriteRepositoryImpl
 import com.example.rickandmorty.feature.characters.domain.repository.ICharacterRepository
+import com.example.rickandmorty.feature.characters.domain.repository.IFavoriteRepository
 import com.example.rickandmorty.feature.characters.domain.usecase.GetCharacterByIdUseCase
 import com.example.rickandmorty.feature.characters.domain.usecase.GetCharactersUseCase
 import com.example.rickandmorty.feature.characters.presentation.CharacterDetailViewModel
@@ -13,6 +15,7 @@ import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
+import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModel
 
 import org.koin.dsl.module
@@ -45,12 +48,13 @@ val appModule = module {
 
     // Referente ao Repository
     single<ICharacterRepository> { CharacterRepositoryImpl(get()) }
+    single<IFavoriteRepository> { FavoriteRepositoryImpl(androidContext()) }
 
     // Referente ao  UseCase
     factory { GetCharactersUseCase(get()) }
     factory { GetCharacterByIdUseCase(get()) }
 
     // ViewModel
-    viewModel { CharacterListViewModel(get()) }
-    viewModel { CharacterDetailViewModel(get()) }
+    viewModel { CharacterListViewModel(get(), get()) }
+    viewModel { CharacterDetailViewModel(get(), get()) }
 }

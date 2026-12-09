@@ -68,6 +68,8 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     // Coil
     implementation(libs.coil.compose)
+    // DataStore
+    implementation("androidx.datastore:datastore-preferences:1.1.2")
 
     // Koin
     implementation(libs.koin.core)
