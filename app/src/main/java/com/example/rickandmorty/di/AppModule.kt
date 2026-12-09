@@ -4,7 +4,9 @@ import com.example.rickandmorty.BuildConfig
 import com.example.rickandmorty.feature.characters.data.remote.RickAndMortyApi
 import com.example.rickandmorty.feature.characters.data.repository.CharacterRepositoryImpl
 import com.example.rickandmorty.feature.characters.domain.repository.ICharacterRepository
+import com.example.rickandmorty.feature.characters.domain.usecase.GetCharacterByIdUseCase
 import com.example.rickandmorty.feature.characters.domain.usecase.GetCharactersUseCase
+import com.example.rickandmorty.feature.characters.presentation.CharacterDetailViewModel
 import com.example.rickandmorty.feature.characters.presentation.CharacterListViewModel
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
@@ -46,7 +48,9 @@ val appModule = module {
 
     // Referente ao  UseCase
     factory { GetCharactersUseCase(get()) }
+    factory { GetCharacterByIdUseCase(get()) }
 
     // ViewModel
     viewModel { CharacterListViewModel(get()) }
+    viewModel { CharacterDetailViewModel(get()) }
 }
