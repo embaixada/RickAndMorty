@@ -1,4 +1,4 @@
-package com.example.rickandmorty.feature.characters.domain.model
+package com.example.core.feature.character.domain.model
 
 data class CharacterModel(
     val id: Int,

@@ -46,6 +46,7 @@ android {
 
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
+    implementation(project(":core"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)
@@ -68,6 +69,8 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     // Coil
     implementation(libs.coil.compose)
+//    // DataStore
+//    implementation("androidx.datastore:datastore-preferences:1.1.2")
 
     // Koin
     implementation(libs.koin.core)

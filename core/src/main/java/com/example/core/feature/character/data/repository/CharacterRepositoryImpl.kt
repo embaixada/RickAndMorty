@@ -1,10 +1,10 @@
-package com.example.rickandmorty.feature.characters.data.repository
+package com.example.core.feature.character.data.repository
 
-import com.example.rickandmorty.feature.characters.data.mapper.toDomain
-import com.example.rickandmorty.feature.characters.data.remote.RickAndMortyApi
-import com.example.rickandmorty.feature.characters.domain.model.CharacterModel
-import com.example.rickandmorty.feature.characters.domain.model.PaginatedCharacters
-import com.example.rickandmorty.feature.characters.domain.repository.ICharacterRepository
+import com.example.core.feature.character.data.mapper.toDomain
+import com.example.core.feature.character.data.remote.RickAndMortyApi
+import com.example.core.feature.character.domain.model.CharacterModel
+import com.example.core.feature.character.domain.model.PaginatedCharacters
+import com.example.core.feature.character.domain.repository.ICharacterRepository
 import kotlin.Result.Companion.success
 
 class CharacterRepositoryImpl (

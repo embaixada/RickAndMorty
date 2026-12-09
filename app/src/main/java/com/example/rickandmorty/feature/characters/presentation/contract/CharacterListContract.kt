@@ -1,6 +1,6 @@
 package com.example.rickandmorty.feature.characters.presentation.contract
 
-import com.example.rickandmorty.feature.characters.domain.model.CharacterModel
+import com.example.core.feature.character.domain.model.CharacterModel
 
 data class CharacterListUiState(
     val isLoading: Boolean = false,

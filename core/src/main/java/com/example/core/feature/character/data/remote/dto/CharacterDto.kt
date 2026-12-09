@@ -1,4 +1,4 @@
-package com.example.rickandmorty.feature.characters.data.remote.dto
+package com.example.core.feature.character.data.remote.dto
 
 import kotlinx.serialization.Serializable
 

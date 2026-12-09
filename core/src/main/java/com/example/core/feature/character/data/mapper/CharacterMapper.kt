@@ -1,9 +1,9 @@
-package com.example.rickandmorty.feature.characters.data.mapper
+package com.example.core.feature.character.data.mapper
 
-import com.example.rickandmorty.feature.characters.data.remote.dto.CharacterDto
-import com.example.rickandmorty.feature.characters.data.remote.dto.PaginatedResponseDto
-import com.example.rickandmorty.feature.characters.domain.model.CharacterModel
-import com.example.rickandmorty.feature.characters.domain.model.PaginatedCharacters
+import com.example.core.feature.character.data.remote.dto.CharacterDto
+import com.example.core.feature.character.data.remote.dto.PaginatedResponseDto
+import com.example.core.feature.character.domain.model.CharacterModel
+import com.example.core.feature.character.domain.model.PaginatedCharacters
 
 fun CharacterDto.toDomain(): CharacterModel {
     return CharacterModel(

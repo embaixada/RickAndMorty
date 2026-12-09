@@ -38,8 +38,9 @@ import org.koin.androidx.compose.koinViewModel
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarBorder
+import androidx.compose.material3.FloatingActionButton
 import coil.compose.AsyncImage
-import com.example.rickandmorty.feature.characters.domain.model.CharacterModel
+import com.example.core.feature.character.domain.model.CharacterModel
 import com.example.rickandmorty.feature.characters.presentation.CharacterListViewModel
 import com.example.rickandmorty.feature.characters.presentation.contract.CharacterListAction
 
@@ -48,6 +49,7 @@ import com.example.rickandmorty.feature.characters.presentation.contract.Charact
 @Composable
 fun CharacterListScreen(
     onCharacterClick: (Int) -> Unit,
+    onFavoritesClick: () -> Unit,
     viewModel: CharacterListViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -69,6 +71,11 @@ fun CharacterListScreen(
     Scaffold(
         topBar = {
             TopAppBar(title = { Text("Rick & Morty") })
+        },
+        floatingActionButton = {
+            FloatingActionButton(onClick = onFavoritesClick) {
+                Icon(Icons.Filled.Star, contentDescription = "Favorites")
+            }
         }
     ) { paddingValues ->
         Column(
