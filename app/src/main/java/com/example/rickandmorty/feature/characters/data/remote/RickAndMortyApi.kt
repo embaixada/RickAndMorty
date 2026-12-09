@@ -1,7 +1,7 @@
-package com.example.rickandmorty.feature.data.remote
+package com.example.rickandmorty.feature.characters.data.remote
 
-import com.example.rickandmorty.feature.data.remote.dto.CharacterDto
-import com.example.rickandmorty.feature.data.remote.dto.PaginatedResponseDto
+import com.example.rickandmorty.feature.characters.data.remote.dto.CharacterDto
+import com.example.rickandmorty.feature.characters.data.remote.dto.PaginatedResponseDto
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
