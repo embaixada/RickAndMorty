@@ -47,6 +47,7 @@ import com.example.rickandmorty.feature.characters.presentation.contract.Charact
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CharacterListScreen(
+    onCharacterClick: (Int) -> Unit,
     viewModel: CharacterListViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -115,7 +116,7 @@ fun CharacterListScreen(
                             CharacterItem(
                                 character = character,
                                 onFavoriteClick = { viewModel.onAction(CharacterListAction.ToggleFavorite(character.id)) },
-                                modifier = Modifier.clickable { }
+                                modifier = Modifier.clickable { onCharacterClick(character.id) }
                             )
                         }
                         if (uiState.isLoadingNextPage && !uiState.showOnlyFavorites) {
