@@ -37,4 +37,6 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     // DataStore
     implementation("androidx.datastore:datastore-preferences:1.1.2")
+    // Local tests: jUnit, coroutines, Android runner
+    testImplementation(libs.kotlinx.coroutines.test)
 }
