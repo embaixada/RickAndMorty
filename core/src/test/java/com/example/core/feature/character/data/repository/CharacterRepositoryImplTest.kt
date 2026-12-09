@@ -1,5 +1,7 @@
 package com.example.core.feature.character.data.repository
 
+import com.example.core.feature.character.data.local.room.CharacterDao
+import com.example.core.feature.character.data.local.room.CharacterEntity
 import com.example.core.feature.character.data.remote.RickAndMortyApi
 import com.example.core.feature.character.data.remote.dto.CharacterDto
 import com.example.core.feature.character.data.remote.dto.InfoDto
@@ -16,12 +18,14 @@ import java.io.IOException
 
 class CharacterRepositoryImplTest {
     private lateinit var fakeApi: FakeRickAndMortyApi
+    private lateinit var fakeDao: FakeCharacterDao
     private lateinit var repository: CharacterRepositoryImpl
 
     @Before
     fun setUp() {
         fakeApi = FakeRickAndMortyApi()
-        repository = CharacterRepositoryImpl(fakeApi)
+        fakeDao = FakeCharacterDao()
+        repository = CharacterRepositoryImpl(fakeApi, fakeDao)
     }
 
     @Test
@@ -82,6 +86,32 @@ class CharacterRepositoryImplTest {
         assertEquals(1, result.getOrNull()?.characters?.size)
         assertEquals(2, fakeApi.lastRequestedPage)
         assertEquals(null, fakeApi.lastRequestedName)
+        assertEquals(1, fakeDao.storedCharacters.size)
+        assertEquals(2, fakeDao.storedCharacters.first().page)
+    }
+
+    @Test
+    fun getCharacters_offline_returnsCachedDataWhenApiThrows() = runTest {
+        val characterEntity = CharacterEntity(
+            id = 10,
+            name = "Rick from C-137",
+            status = "Alive",
+            species = "Human",
+            image = "https://example.com/rick.png",
+            locationName = "Earth",
+            page = 1
+        )
+        fakeDao.insertCharacters(listOf(characterEntity))
+
+        fakeApi.exceptionToThrow = IOException("No internet connection")
+
+        val result = repository.getCharacters(page = 1, name = null)
+
+        assertTrue(result.isSuccess)
+        val characters = result.getOrNull()?.characters
+        assertEquals(1, characters?.size)
+        assertEquals(10, characters?.first()?.id)
+        assertEquals("Rick from C-137", characters?.first()?.name)
     }
 
     @Test
@@ -176,6 +206,31 @@ class CharacterRepositoryImplTest {
             lastRequestedId = id
             exceptionToThrow?.let { throw it }
             return characterByIdResult ?: throw IllegalStateException("characterByIdResult not set")
+        }
+    }
+
+    private class FakeCharacterDao : CharacterDao {
+        val storedCharacters = mutableListOf<CharacterEntity>()
+
+        override suspend fun insertCharacters(characters: List<CharacterEntity>) {
+            storedCharacters.removeAll { existing -> characters.any { it.id == existing.id } }
+            storedCharacters.addAll(characters)
+        }
+
+        override suspend fun getCharactersByPage(page: Int): List<CharacterEntity> {
+            return storedCharacters.filter { it.page == page }.sortedBy { it.id }
+        }
+
+        override suspend fun searchCharactersByName(query: String): List<CharacterEntity> {
+            return storedCharacters.filter { it.name.contains(query, ignoreCase = true) }.sortedBy { it.id }
+        }
+
+        override suspend fun getCharacterById(id: Int): CharacterEntity? {
+            return storedCharacters.find { it.id == id }
+        }
+
+        override suspend fun clearCharacters() {
+            storedCharacters.clear()
         }
     }
 }

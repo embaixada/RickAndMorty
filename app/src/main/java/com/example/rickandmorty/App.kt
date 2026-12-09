@@ -1,6 +1,7 @@
 package com.example.rickandmorty
 
 import android.app.Application
+import com.example.core.feature.character.di.databaseModule
 import com.example.rickandmorty.di.characterModule
 import com.example.rickandmorty.di.networkModule
 import org.koin.android.ext.koin.androidContext
@@ -13,7 +14,7 @@ class App : Application() {
         startKoin {
             androidLogger()
             androidContext(this@App)
-            modules(networkModule, characterModule)
+            modules(networkModule, databaseModule, characterModule)
         }
     }
 }

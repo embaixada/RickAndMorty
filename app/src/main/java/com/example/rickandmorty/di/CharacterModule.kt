@@ -25,7 +25,8 @@ val characterModule = module {
     // Referente ao Repository
     single<ICharacterRepository> {
         CharacterRepositoryImpl(
-            get()
+            api = get(),
+            characterDao = get()
         )
     }
     single<IFavoriteRepository> {
