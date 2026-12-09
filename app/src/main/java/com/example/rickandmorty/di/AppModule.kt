@@ -1,6 +1,8 @@
 package com.example.rickandmorty.di
 
 import com.example.rickandmorty.BuildConfig
+import com.example.rickandmorty.feature.characters.data.local.FavoriteLocalDataSourceImpl
+import com.example.rickandmorty.feature.characters.data.local.IFavoriteLocalDataSource
 import com.example.rickandmorty.feature.characters.data.remote.RickAndMortyApi
 import com.example.rickandmorty.feature.characters.data.repository.CharacterRepositoryImpl
 import com.example.rickandmorty.feature.characters.data.repository.FavoriteRepositoryImpl
@@ -17,7 +19,6 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModel
-
 import org.koin.dsl.module
 import retrofit2.Retrofit
 
@@ -46,9 +47,11 @@ val appModule = module {
         get<Retrofit>().create(RickAndMortyApi::class.java)
     }
 
+    // Local Data Source
+    single<IFavoriteLocalDataSource> { FavoriteLocalDataSourceImpl(androidContext()) }
     // Referente ao Repository
     single<ICharacterRepository> { CharacterRepositoryImpl(get()) }
-    single<IFavoriteRepository> { FavoriteRepositoryImpl(androidContext()) }
+    single<IFavoriteRepository> { FavoriteRepositoryImpl(get()) }
 
     // Referente ao  UseCase
     factory { GetCharactersUseCase(get()) }
