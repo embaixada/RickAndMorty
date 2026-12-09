@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -37,6 +38,13 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     // DataStore
     implementation("androidx.datastore:datastore-preferences:1.1.2")
+    // Koin
+    implementation(libs.koin.core)
+    implementation(libs.koin.android)
+    // Room
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
     // Local tests: jUnit, coroutines, Android runner
     testImplementation(libs.kotlinx.coroutines.test)
 }
