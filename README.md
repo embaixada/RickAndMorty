@@ -68,7 +68,7 @@ Responsável pelas regras de negócio e pelo gerenciamento dos dados.
 | Networking | Retrofit 2 | Consumo de API REST |
 | Networking | OkHttp 3 | Comunicação HTTP |
 | Serialization | Kotlinx Serialization | Serialização e desserialização JSON |
-| Persistência | Preferences DataStore | Armazenamento local dos favoritos | Banco Local
+| Persistência | Preferences DataStore | Armazenamento local dos favoritos | Room DataBase
 | Concorrência | Coroutines | Execução assíncrona |
 | Reatividade | Flow | Emissão e observação de dados |
 | Testes | JUnit / Mocking | Testes unitários |
